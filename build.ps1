@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿param([switch]$Check)
+$ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -13,8 +14,17 @@ try {
         $options += "/resource:$($image.FullName),$($image.Name)"
     }
     $sources = @(Get-ChildItem *.cs | ForEach-Object FullName)
+    if ($Check) {
+        $options = @($options | Where-Object { $_ -notlike '/target:*' -and $_ -notlike '/out:*' })
+        $options += '/target:exe', '/main:Smoke', '/out:bin\Smoke.exe'
+        $sources += (Resolve-Path 'Checks\Smoke.cs').Path
+    }
     & $compiler @options @sources
     if ($LASTEXITCODE -ne 0) { throw 'Ошибка сборки.' }
+    if ($Check) {
+        & .\bin\Smoke.exe
+        if ($LASTEXITCODE -ne 0) { throw 'Ошибка проверки.' }
+    }
 } finally {
     Pop-Location
 }

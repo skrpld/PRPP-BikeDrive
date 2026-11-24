@@ -1,0 +1,24 @@
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{471A1777-87FD-4D87-BC0D-A8BA60774F5C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>BikeDrive</RootNamespace>
+    <AssemblyName>BikeDrive</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <ApplicationIcon>Images\icon.ico</ApplicationIcon>
+    <CodePage>65001</CodePage>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="Data\initial.db"><LogicalName>initial.db</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Images\*.png;Images\*.jpg"><LogicalName>%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
