@@ -1,6 +1,6 @@
 # ВелосипедДрайв
 
-Магазин велосипедов. Требуются Windows 10/11 и .NET Framework 4.8. Из папки проекта выполните в PowerShell:
+Магазин велосипедов. Требуются Windows 10/11 и .NET Framework 4.8. Готовое приложение — `Release/BikeDrive.exe`. Для сборки из исходников выполните в PowerShell из папки проекта:
 
 ```powershell
 .\build.ps1
