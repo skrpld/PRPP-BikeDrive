@@ -63,7 +63,7 @@ internal class Page : Form
 
     protected static ComboBox Choice(DataTable data)
     {
-        var box = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 270 };
+        var box = new ComboBox { BindingContext = new BindingContext(), DropDownStyle = ComboBoxStyle.DropDownList, Width = 270 };
         box.DisplayMember = data.Columns[1].ColumnName;
         box.ValueMember = data.Columns[0].ColumnName;
         box.DataSource = data;

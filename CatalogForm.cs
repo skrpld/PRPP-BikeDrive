@@ -64,6 +64,11 @@ internal sealed class CatalogForm : Page
         {
             if (admin && e.RowIndex >= 0) Guard(delegate { Edit(Selected()); });
         };
+        grid.RowPostPaint += delegate(object sender, DataGridViewRowPostPaintEventArgs e)
+        {
+            if (grid.Rows[e.RowIndex].Selected && grid.Rows[e.RowIndex].DefaultCellStyle.SelectionBackColor != Color.Empty)
+                e.Graphics.FillRectangle(Brushes.White, e.RowBounds.Left + 2, e.RowBounds.Top + 2, 3, e.RowBounds.Height - 4);
+        };
         Reload();
     }
 
@@ -115,6 +120,8 @@ internal sealed class CatalogForm : Page
             {
                 view.DefaultCellStyle.BackColor = ColorTranslator.FromHtml("#483D8B");
                 view.DefaultCellStyle.ForeColor = Color.White;
+                view.DefaultCellStyle.SelectionBackColor = view.DefaultCellStyle.BackColor;
+                view.DefaultCellStyle.SelectionForeColor = view.DefaultCellStyle.ForeColor;
             }
         }
     }

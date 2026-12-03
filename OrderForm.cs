@@ -7,6 +7,7 @@ using System.Windows.Forms;
 internal sealed class OrderForm : Editor
 {
     private readonly string id;
+    private readonly bool dateRequired = true;
     private readonly DateTimePicker placed = new DateTimePicker { Format = DateTimePickerFormat.Short, ShowCheckBox = true };
     private readonly DateTimePicker delivery = new DateTimePicker { Format = DateTimePickerFormat.Short };
     private readonly ComboBox pickup;
@@ -51,7 +52,11 @@ internal sealed class OrderForm : Editor
         Buttons(Save);
         if (id == null) return;
         var row = db.Query("SELECT * FROM orders WHERE id=?", id).Rows[0];
-        if (row.IsNull("placed")) placed.Checked = false;
+        if (row.IsNull("placed"))
+        {
+            dateRequired = false;
+            placed.Checked = false;
+        }
         else placed.Value = DateTime.ParseExact(row["placed"].ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture);
         delivery.Value = DateTime.ParseExact(row["delivery"].ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture);
         pickup.SelectedValue = row["pickup_id"];
@@ -77,10 +82,11 @@ internal sealed class OrderForm : Editor
 
     private void Save()
     {
-        if (!placed.Checked) throw new ArgumentException("Уточните дату заказа и установите флажок рядом с датой.");
-        if (delivery.Value.Date < placed.Value.Date) throw new ArgumentException("Дата доставки должна быть не раньше даты заказа.");
+        if (dateRequired && !placed.Checked) throw new ArgumentException("Укажите дату заказа и установите флажок рядом с датой.");
+        if (placed.Checked && delivery.Value.Date < placed.Value.Date)
+            throw new ArgumentException("Дата доставки должна быть не раньше даты заказа.");
         if (items.Rows.Count == 0) throw new ArgumentException("Добавьте хотя бы одну позицию.");
-        var args = new List<object> { placed.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+        var args = new List<object> { placed.Checked ? placed.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : null,
             delivery.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), pickup.SelectedValue, customer.SelectedValue,
             Required(code, "Код получения"), status.Text };
         Db.Query("BEGIN IMMEDIATE");
